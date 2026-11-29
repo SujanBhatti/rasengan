@@ -76,6 +76,13 @@ Open [http://localhost:8000](http://localhost:8000) in your browser and allow we
 
 [Watch Rasengan in Action](rasengan_vid.mp4)
 
+
+## Live Demo
+
+Try Rasengan here:
+
+https://sujanbhatti.github.io/rasengan/
+
 ---
 
 ## 📄 License
