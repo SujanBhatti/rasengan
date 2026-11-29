@@ -67,6 +67,17 @@ Open [http://localhost:8000](http://localhost:8000) in your browser and allow we
 
 ---
 
+
+## Project Preview
+
+![Rasengan Demo](rasengan-demo.jpg)
+
+## Demo Video
+
+[Watch Rasengan in Action](rasengan_vid.mp4)
+
+---
+
 ## 📄 License
 
 This project is licensed under the MIT License.
