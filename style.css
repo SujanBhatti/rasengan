@@ -1,0 +1,835 @@
+:root {
+  --bg-primary: #0a0e17;
+  --bg-card: rgba(18, 24, 38, 0.75);
+  --bg-card-border: rgba(72, 169, 255, 0.15);
+  --accent-cyan: #00d2ff;
+  --accent-blue: #3a7bd5;
+  --accent-glow: rgba(0, 210, 255, 0.35);
+  --text-main: #f3f6fc;
+  --text-muted: #8b9bb4;
+  --status-ready: #10b981;
+  --status-standby: #64748b;
+  --status-error: #ef4444;
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(0, 210, 255, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 85% 30%, rgba(58, 123, 213, 0.05) 0%, transparent 50%);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.app-shell {
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 20px 36px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  gap: 20px;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-orb {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: conic-gradient(from 180deg at 50% 50%, var(--accent-cyan), var(--accent-blue), #80d0c7, var(--accent-cyan));
+  box-shadow: 0 0 16px var(--accent-glow);
+  animation: orb-spin 6s linear infinite;
+}
+
+@keyframes orb-spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.brand-text h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #ffffff 40%, var(--accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-text .tagline {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: -2px;
+}
+
+/* Header Badges */
+.header-badges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Hands Detected Badge */
+.hands-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.hands-svg {
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.hands-count {
+  font-weight: 700;
+  color: var(--text-main);
+  min-width: 10px;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.hands-max {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.hands-badge.active-1 {
+  background: rgba(0, 210, 255, 0.1);
+  border-color: rgba(0, 210, 255, 0.4);
+  color: var(--text-main);
+  box-shadow: 0 0 16px rgba(0, 210, 255, 0.2);
+}
+
+.hands-badge.active-1 .hands-svg,
+.hands-badge.active-1 .hands-count {
+  color: var(--accent-cyan);
+}
+
+.hands-badge.active-2 {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.5);
+  color: var(--text-main);
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.25);
+}
+
+.hands-badge.active-2 .hands-svg,
+.hands-badge.active-2 .hands-count {
+  color: #34d399;
+}
+
+/* Status Indicator */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.825rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: var(--transition);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--status-standby);
+  transition: var(--transition);
+}
+
+.status-badge.ready .status-dot {
+  background-color: var(--status-ready);
+  box-shadow: 0 0 10px var(--status-ready);
+  animation: pulse-dot 2s infinite ease-in-out;
+}
+
+.status-badge.error .status-dot {
+  background-color: var(--status-error);
+  box-shadow: 0 0 10px var(--status-error);
+}
+
+.status-badge.connecting .status-dot {
+  background-color: var(--accent-cyan);
+  box-shadow: 0 0 10px var(--accent-cyan);
+  animation: pulse-dot 1s infinite ease-in-out;
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
+  }
+}
+
+/* Main Content & Camera Card */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.camera-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 1px rgba(0, 210, 255, 0.2);
+}
+
+/* Video Preview Container */
+.video-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 72vh;
+  background: #030712;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#webcam {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Mirror the webcam feed so natural hand/head movement feels intuitive */
+  transform: scaleX(-1);
+  display: none;
+}
+
+#webcam.active {
+  display: block;
+}
+
+/* Hand Tracking Overlay Canvas */
+#outputCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Mirrored in tandem with webcam so overlay matches video coordinates 1:1 */
+  transform: scaleX(-1);
+  pointer-events: none;
+  z-index: 3;
+  display: none;
+}
+
+#outputCanvas.active {
+  display: block;
+}
+
+/* Rasengan 3D WebGL Energy Sphere Overlay */
+#rasenganCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Mirrored in tandem with webcam and 2D canvas */
+  transform: scaleX(-1);
+  pointer-events: none;
+  z-index: 4;
+  display: none;
+}
+
+#rasenganCanvas.active {
+  display: block;
+}
+
+/* =============================================================================
+   Rasengan Gesture Banner (Top Center)
+   ============================================================================= */
+.gesture-banner {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: rgba(11, 19, 36, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  z-index: 6;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+  user-select: none;
+}
+
+.gesture-banner.visible {
+  display: inline-flex;
+}
+
+.gesture-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: var(--transition);
+}
+
+.gesture-text {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  text-transform: uppercase;
+  transition: var(--transition);
+}
+
+/* When Pose is Held: Pulsing Chakra Aura */
+.gesture-banner.pose-detected {
+  background: linear-gradient(135deg, rgba(0, 210, 255, 0.35), rgba(58, 123, 213, 0.45));
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 35px rgba(0, 210, 255, 0.6), inset 0 0 20px rgba(0, 210, 255, 0.3);
+  transform: translateX(-50%) scale(1.05);
+  animation: banner-pulse 1.8s infinite ease-in-out;
+}
+
+.gesture-banner.pose-detected .gesture-text {
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(0, 210, 255, 0.9);
+}
+
+.gesture-banner.pose-detected .gesture-icon {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 8px var(--accent-cyan));
+}
+
+/* When Rasen Shuriken Pose is Held */
+.gesture-banner.shuriken-detected {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.45), rgba(14, 165, 233, 0.55));
+  border-color: #38bdf8;
+  box-shadow: 0 0 35px rgba(56, 189, 248, 0.75), inset 0 0 20px rgba(56, 189, 248, 0.45);
+  transform: translateX(-50%) scale(1.05);
+  animation: banner-pulse 1.5s infinite ease-in-out;
+}
+
+.gesture-banner.shuriken-detected .gesture-text {
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(56, 189, 248, 0.95);
+}
+
+.gesture-banner.shuriken-detected .gesture-icon {
+  transform: scale(1.25);
+  filter: drop-shadow(0 0 10px #38bdf8);
+}
+
+@keyframes banner-pulse {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(0, 210, 255, 0.5), inset 0 0 15px rgba(0, 210, 255, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 45px rgba(0, 210, 255, 0.85), inset 0 0 25px rgba(0, 210, 255, 0.5);
+  }
+}
+
+/* =============================================================================
+   Chakra Charge Indicator HUD (Bottom Center of Preview)
+   ============================================================================= */
+.chakra-charge-hud {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 18px;
+  min-width: 210px;
+  background: rgba(10, 16, 30, 0.88);
+  border: 1px solid rgba(0, 210, 255, 0.22);
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(16px);
+  z-index: 6;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(0, 210, 255, 0.1);
+  font-family: 'JetBrains Mono', monospace;
+  pointer-events: none;
+  user-select: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.chakra-charge-hud.active {
+  display: flex;
+}
+
+.chakra-charge-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chakra-charge-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.chakra-charge-state {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.chakra-charge-state.charging {
+  background: rgba(0, 210, 255, 0.2);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(0, 210, 255, 0.4);
+}
+
+.chakra-charge-state.max {
+  background: linear-gradient(135deg, rgba(0, 210, 255, 0.35), rgba(56, 189, 248, 0.5));
+  color: #ffffff;
+  border: 1px solid #38bdf8;
+  box-shadow: 0 0 10px rgba(0, 210, 255, 0.6);
+  animation: max-badge-pulse 1s infinite alternate ease-in-out;
+}
+
+.chakra-charge-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chakra-charge-bar {
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--accent-cyan);
+  text-shadow: 0 0 10px rgba(0, 210, 255, 0.6);
+  white-space: nowrap;
+}
+
+.chakra-charge-pct {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-main);
+  min-width: 42px;
+  text-align: right;
+}
+
+.chakra-charge-meter {
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.chakra-charge-meter-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0284c7, var(--accent-cyan));
+  border-radius: 2px;
+  transition: width 0.05s linear;
+}
+
+/* 100% Fully Charged Glowing Mode */
+.chakra-charge-hud.max-charge {
+  border-color: rgba(56, 189, 248, 0.7);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 210, 255, 0.5);
+  animation: hud-glow 1.2s infinite alternate ease-in-out;
+}
+
+.chakra-charge-hud.max-charge .chakra-charge-bar {
+  color: #ffffff;
+  text-shadow: 0 0 12px #38bdf8, 0 0 20px #00d2ff;
+}
+
+.chakra-charge-hud.max-charge .chakra-charge-pct {
+  color: #ffffff;
+  text-shadow: 0 0 10px #38bdf8;
+}
+
+.chakra-charge-hud.max-charge .chakra-charge-meter-fill {
+  background: linear-gradient(90deg, var(--accent-cyan), #ffffff);
+  box-shadow: 0 0 8px #ffffff;
+}
+
+@keyframes hud-glow {
+  0% {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 18px rgba(0, 210, 255, 0.4);
+  }
+  100% {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 32px rgba(0, 210, 255, 0.85);
+  }
+}
+
+@keyframes max-badge-pulse {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+/* =============================================================================
+   Real-Time Debug HUD (Top Left)
+   ============================================================================= */
+.debug-hud {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  min-width: 200px;
+  background: rgba(10, 15, 28, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+  backdrop-filter: blur(16px);
+  z-index: 5;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  pointer-events: none;
+}
+
+.debug-hud.active {
+  display: flex;
+}
+
+.debug-hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.debug-hud-title {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+}
+
+.debug-status-pill {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: var(--transition);
+}
+
+.debug-status-pill.holding {
+  background: rgba(0, 210, 255, 0.25);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(0, 210, 255, 0.4);
+}
+
+.debug-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.debug-key {
+  color: var(--text-muted);
+}
+
+.debug-val {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.debug-meter {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  margin-top: 4px;
+  overflow: hidden;
+}
+
+.debug-meter-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #3b82f6, var(--accent-cyan));
+  border-radius: 3px;
+  transition: width 0.1s ease-out, background 0.25s ease;
+}
+
+.debug-meter-fill.confident {
+  background: linear-gradient(90deg, var(--accent-cyan), #10b981);
+  box-shadow: 0 0 8px #10b981;
+}
+
+/* Placeholder State */
+.placeholder-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  gap: 12px;
+  color: var(--text-muted);
+  z-index: 2;
+}
+
+.placeholder-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-cyan);
+  margin-bottom: 6px;
+  box-shadow: 0 0 30px rgba(0, 210, 255, 0.08);
+}
+
+.placeholder-overlay h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.placeholder-overlay p {
+  font-size: 0.9rem;
+  max-width: 380px;
+  line-height: 1.5;
+}
+
+/* Viewport HUD (Top Right) */
+.viewport-hud {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  z-index: 5;
+}
+
+.viewport-hud.active {
+  display: flex;
+}
+
+.live-pill {
+  background: rgba(239, 68, 68, 0.85);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  backdrop-filter: blur(8px);
+}
+
+.hands-hud-pill {
+  background: rgba(0, 210, 255, 0.18);
+  border: 1px solid rgba(0, 210, 255, 0.35);
+  color: #e0f7ff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  backdrop-filter: blur(8px);
+  transition: var(--transition);
+}
+
+.hands-hud-pill.detected {
+  background: rgba(16, 185, 129, 0.25);
+  border-color: rgba(16, 185, 129, 0.6);
+  color: #a7f3d0;
+}
+
+.res-pill {
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  backdrop-filter: blur(8px);
+}
+
+/* Controls Panel */
+.controls-panel {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(10, 15, 26, 0.6);
+}
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 4px 20px var(--accent-glow);
+  transition: var(--transition);
+  outline: none;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(0, 210, 255, 0.5);
+}
+
+.primary-btn:active {
+  transform: translateY(0);
+}
+
+.primary-btn.stop {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  box-shadow: 0 4px 20px rgba(239, 68, 68, 0.35);
+}
+
+.primary-btn.stop:hover {
+  box-shadow: 0 8px 28px rgba(239, 68, 68, 0.55);
+}
+
+.controls-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 16px 12px;
+  }
+  
+  .app-header {
+    padding: 12px 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .header-badges {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .gesture-banner {
+    top: 10px;
+    padding: 6px 14px;
+  }
+
+  .gesture-text {
+    font-size: 0.72rem;
+  }
+
+  .debug-hud {
+    top: auto;
+    bottom: 12px;
+    left: 12px;
+    padding: 8px 10px;
+    min-width: 160px;
+    font-size: 0.65rem;
+  }
+
+  .chakra-charge-hud {
+    bottom: 12px;
+    padding: 8px 14px;
+    min-width: 180px;
+    font-size: 0.68rem;
+  }
+
+  .brand-text h1 {
+    font-size: 1.1rem;
+  }
+
+  .controls-panel {
+    padding: 18px;
+  }
+
+  .primary-btn {
+    width: 100%;
+    padding: 12px 24px;
+  }
+}

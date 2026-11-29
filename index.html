@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rasengan AR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-orb"></div>
+        <div class="brand-text">
+          <h1>Rasengan AR</h1>
+          <p class="tagline">Pose & Chakra Detection Engine</p>
+        </div>
+      </div>
+
+      <!-- Header Badges -->
+      <div class="header-badges">
+        <!-- Hand Counter Badge -->
+        <div class="hands-badge" id="handsBadge" title="Detected hands">
+          <svg class="hands-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v4"/>
+            <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v6"/>
+            <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/>
+            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+          </svg>
+          <span class="hands-label">Hands:</span>
+          <span class="hands-count" id="handsCount">0</span>
+          <span class="hands-max">/ 2</span>
+        </div>
+
+        <!-- Camera Status Indicator -->
+        <div class="status-badge" id="statusBadge" aria-live="polite">
+          <span class="status-dot" id="statusDot"></span>
+          <span class="status-label" id="statusText">Standby</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Viewport -->
+    <main class="main-content">
+      <div class="camera-card">
+        <div class="video-container" id="videoContainer">
+          <!-- Live Video Stream -->
+          <video id="webcam" autoplay playsinline muted></video>
+
+          <!-- Hand Tracking Canvas Overlay -->
+          <canvas id="outputCanvas"></canvas>
+
+          <!-- Rasengan 3D WebGL Energy Sphere Overlay -->
+          <canvas id="rasenganCanvas"></canvas>
+
+          <!-- Gesture Status Banner (Top Center of Preview) -->
+          <div class="gesture-banner" id="gestureBanner">
+            <div class="gesture-pulse-ring"></div>
+            <span class="gesture-icon" id="gestureIcon">⚡</span>
+            <span class="gesture-text" id="gestureText">FORM HAND GESTURE</span>
+          </div>
+
+          <!-- Chakra Charge Indicator (Bottom Center of Preview) -->
+          <div class="chakra-charge-hud" id="chakraChargeHud">
+            <div class="chakra-charge-header">
+              <span class="chakra-charge-title" id="chakraChargeTitle">CHAKRA</span>
+              <span class="chakra-charge-state" id="chakraChargeState">STANDBY</span>
+            </div>
+            <div class="chakra-charge-display">
+              <span class="chakra-charge-bar" id="chakraChargeBar">░░░░░░░░░░</span>
+              <span class="chakra-charge-pct" id="chakraChargePct">0%</span>
+            </div>
+            <div class="chakra-charge-meter">
+              <div class="chakra-charge-meter-fill" id="chakraChargeMeterFill"></div>
+            </div>
+          </div>
+
+          <!-- Real-Time Debug HUD (Top Left of Preview) -->
+          <div class="debug-hud" id="debugHud">
+            <div class="debug-hud-header">
+              <span class="debug-hud-title" id="debugHudTitle">GESTURE METRICS</span>
+              <span class="debug-status-pill" id="debugStatusPill">IDLE</span>
+            </div>
+            <div class="debug-row">
+              <span class="debug-key" id="debugKey1">Hand Distance:</span>
+              <span class="debug-val" id="debugDistVal">-- px</span>
+            </div>
+            <div class="debug-row">
+              <span class="debug-key" id="debugKey2">Vertical Offset:</span>
+              <span class="debug-val" id="debugOffsetVal">-- px</span>
+            </div>
+            <div class="debug-row">
+              <span class="debug-key" id="debugKey3">Pose Confidence:</span>
+              <span class="debug-val" id="debugConfVal">0%</span>
+            </div>
+            <div class="debug-meter">
+              <div class="debug-meter-fill" id="debugMeterFill"></div>
+            </div>
+          </div>
+
+          <!-- Standby / Placeholder Screen -->
+          <div class="placeholder-overlay" id="placeholderOverlay">
+            <div class="placeholder-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                <circle cx="12" cy="13" r="3"/>
+              </svg>
+            </div>
+            <h3>Camera is Idle</h3>
+            <p>Click the button below to start the camera and test the Rasengan & Rasen Shuriken gesture detectors.</p>
+          </div>
+
+          <!-- Video Controls Overlay (Top Right of Preview) -->
+          <div class="viewport-hud" id="viewportHud">
+            <span class="live-pill" id="livePill">LIVE</span>
+            <span class="hands-hud-pill" id="handsHudPill">0 Hands Detected</span>
+            <span class="res-pill" id="resPill">-- x --</span>
+          </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="controls-panel">
+          <button id="cameraToggleBtn" class="primary-btn">
+            <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            <span id="cameraBtnText">Start Camera</span>
+          </button>
+
+          <p class="controls-hint" id="controlsHint">2 Hands: Cup hands facing each other for Rasengan. | 1 Hand: Open palm facing camera for Rasen Shuriken.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
