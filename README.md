@@ -34,8 +34,9 @@ Clone the repository and start a local HTTP server:
 
 ```bash
 # Clone the repository
-git clone https://github.com/<your-username>/rasengan-ar.git
-cd rasengan-ar
+git clone https://github.com/SujanBhatti/rasengan.git
+cd rasengan
+python -m http.server 8000
 
 # Start with Python
 python -m http.server 8000
